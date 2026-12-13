@@ -14,7 +14,7 @@ vim.g.loaded_matchparen = true
 vim.g.mapleader = " "
 vim.opt.pumborder = "rounded"
 vim.opt.winborder = "rounded"
-vim.opt.guicursor = "a:block-blinkwait100-blinkon100-blinkoff100"
+vim.opt.guicursor = "a:block"
 vim.opt.wildignore:append({
     "*/node_modules",
     "*/dist",
@@ -26,20 +26,44 @@ vim.opt.wildignore:append({
 vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter", "FileType" }, {
     callback = function()
         vim.wo.cursorline = true
-        vim.wo.cursorlineopt = vim.bo.filetype == "netrw" and "both" or "number"
+        vim.wo.cursorlineopt = "number"
     end,
 })
 
 vim.api.nvim_create_autocmd("WinLeave", {
     callback = function()
         vim.wo.cursorline = false
-        vim.wo.cursorlineopt = "number"
     end,
 })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
     pattern = "*",
     callback = function()
-        vim.highlight.on_yank({ higroup = "Visual", timeout = 45 })
+        vim.hl.hl_op({ higroup = "Visual", timeout = 45 })
     end,
 })
+
+if vim.g.neovide then
+    vim.g.neovide_progress_bar_enabled = false
+    vim.g.neovide_scale_factor = 1.0
+    vim.o.guifont = "CaskaydiaMono Nerd Font:h13"
+
+    vim.o.shell = "powershell"
+
+    vim.keymap.set('n', '<C-=>', function()
+        vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1
+    end, { desc = "Zoom In (Neovide)" })
+
+    vim.keymap.set('n', '<C-->', function()
+        vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1
+    end, { desc = "Zoom Out (Neovide)" })
+
+    vim.opt.clipboard = "unnamedplus"
+    vim.api.nvim_set_keymap('n', '<C-v>', '"+p', { noremap = true })
+    vim.api.nvim_set_keymap('v', '<C-v>', '"+P', { noremap = true })
+    vim.api.nvim_set_keymap('c', '<C-v>', '<C-R>+', { noremap = true })
+    vim.api.nvim_set_keymap('i', '<C-v>', '<C-R>+', { noremap = true })
+    vim.api.nvim_set_keymap('t', '<C-v>', '<C-\\><C-n>"+Pi', { noremap = true })
+    vim.api.nvim_set_keymap('n', '<C-c>', '"+yy', { noremap = true })
+    vim.api.nvim_set_keymap('v', '<C-c>', '"+y', { noremap = true })
+end

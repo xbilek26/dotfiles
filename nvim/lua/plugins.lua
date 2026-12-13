@@ -73,7 +73,8 @@ vim.lsp.enable({
     "basedpyright",
     "clangd",
     "jdtls",
-    "ts_ls"
+    "ts_ls",
+    "leanls"
 })
 
 vim.diagnostic.config({

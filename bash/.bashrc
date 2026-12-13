@@ -8,22 +8,22 @@ shopt -s histappend
 HISTSIZE=10000
 HISTFILESIZE=20000
 
-set_prompt() {
-    local RESET='\[\033[00m\]'
-    local BLUE='\[\033[34m\]'
-    if [ "$PWD" = "$HOME" ]; then
-        PS1="\$ "
-    else
-        PS1="${BLUE}\w\n${RESET}\$ "
-    fi
-}
-PROMPT_COMMAND=set_prompt
-
 if [ -x /usr/bin/dircolors ]; then
     test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
     alias ls='ls --color=auto'
     alias grep='grep --color=auto'
 fi
+
+case "$TERM" in
+    xterm-color|*-256color) color_prompt=yes;;
+esac
+
+if [ "$color_prompt" = yes ]; then
+    PS1='${debian_chroot:+($debian_chroot)}\[\033[32m\]\H\[\033[00m\]:\[\033[34m\]\w\[\033[00m\]\$ '
+else
+    PS1='${debian_chroot:+($debian_chroot)}\H:\w\$ '
+fi
+unset color_prompt
 
 alias vim='nvim'
 
