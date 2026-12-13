@@ -48,7 +48,7 @@ if vim.g.neovide then
     vim.g.neovide_scale_factor = 1.0
     vim.o.guifont = "CaskaydiaMono Nerd Font:h13"
 
-    vim.o.shell = "powershell"
+    vim.o.shell = "powershell -NoLogo"
 
     vim.keymap.set('n', '<C-=>', function()
         vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1
