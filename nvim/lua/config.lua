@@ -50,11 +50,11 @@ if vim.g.neovide then
 
     vim.o.shell = "powershell -NoLogo"
 
-    vim.keymap.set('n', '<C-=>', function()
+    vim.keymap.set({ 'n', 'i', 'v', 't' }, '<C-=>', function()
         vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1
     end, { desc = "Zoom In (Neovide)" })
 
-    vim.keymap.set('n', '<C-->', function()
+    vim.keymap.set({ 'n', 'i', 'v', 't' }, '<C-->', function()
         vim.g.neovide_scale_factor = vim.g.neovide_scale_factor - 0.1
     end, { desc = "Zoom Out (Neovide)" })
 

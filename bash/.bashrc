@@ -32,12 +32,12 @@ export EDITOR=nvim
 export VISUAL=nvim
 export PYTHONDONTWRITEBYTECODE=1
 
-if [[ $- == *i* ]] && [ -z "$TMUX" ] && [ -t 1 ]; then
-    if command tmux has-session 2>/dev/null; then
-        command tmux attach
-    else
-        command tmux new-session \; \
-        new-window "ssh obsahovka" \; \
-        select-window -t 2
-    fi
-fi
+# if [[ $- == *i* ]] && [ -z "$TMUX" ] && [ -t 1 ]; then
+#     if command tmux has-session 2>/dev/null; then
+#         command tmux attach
+#     else
+#         command tmux new-session \; \
+#         new-window "ssh obsahovka" \; \
+#         select-window -t 2
+#     fi
+# fi
