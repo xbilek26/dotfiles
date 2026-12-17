@@ -9,7 +9,6 @@ vim.opt.hlsearch = false
 vim.opt.wrap = false
 vim.opt.termguicolors = true
 vim.opt.swapfile = false
-vim.g.netrw_list_hide = [[^\.[^./]\+]]
 vim.g.loaded_matchparen = true
 vim.g.mapleader = " "
 vim.opt.pumborder = "rounded"
@@ -22,6 +21,8 @@ vim.opt.wildignore:append({
     "*/__pycache__",
     "*/.venv",
 })
+
+vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 
 vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter", "FileType" }, {
     callback = function()
